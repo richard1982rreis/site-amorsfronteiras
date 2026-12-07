@@ -93,3 +93,36 @@
     if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
   }
 })();
+
+/* =====================================================================
+   MEDIÇÃO DE VISITAS (Cloudflare Web Analytics)
+   O que faz: carrega o contador de visitas do Cloudflare em todas as páginas
+   que usam o site.js. Não usa cookies e não identifica ninguém.
+   O código (token) fica em site-config.js, na linha CF_TOKEN.
+   Para desligar: deixe CF_TOKEN: "" no site-config.js.
+   Para NÃO contar as SUAS visitas: abra o site uma vez com ?sem-medicao=1 no
+   final do endereço, em cada aparelho/navegador seu (ex.: amorsfronteiras.com.br/?sem-medicao=1).
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  // 1) Pega o código do Cloudflare. Se estiver vazio, não faz nada.
+  var token = (window.ASF && window.ASF.CF_TOKEN) || "";
+  if (!token) return;
+
+  // 2) Se este navegador foi marcado como "meu", não conta a visita.
+  try {
+    if (/[?&]sem-medicao=1/.test(location.search)) {
+      localStorage.setItem("asf_sem_medicao", "1");
+    }
+    if (localStorage.getItem("asf_sem_medicao") === "1") return;
+  } catch (e) { /* navegador bloqueou o armazenamento: segue em frente e mede normalmente */ }
+
+  // 3) Cria a tag do Cloudflare e coloca na página (mesmo formato do código oficial).
+  var s = document.createElement("script");
+  s.type = "module";
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+  document.head.appendChild(s);
+})();
+

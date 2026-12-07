@@ -4,6 +4,9 @@
    ===================================================================== */
 window.ASF = {
   PLAY_URL:  "",   // TROQUE AQUI: link do app na Google Play (https://play.google.com/store/apps/details?id=...)
+  // MEDIÇÃO: código (token) do Cloudflare Web Analytics. Quem lê isto é o site.js (bloco "MEDIÇÃO" no final dele).
+  // Deixe "" para desligar a medição. Não é senha: aparece no código de qualquer site que usa Cloudflare.
+  CF_TOKEN:  "f0f177ce803e42fa84de508317bbe61a",
   EBOOK_URL: "https://www.amazon.com.br/dp/B0F16T9FC4",   // link de compra do e-book na Amazon
   EBOOK_PRECO: "R$ 27,99",        // PREÇO NORMAL do e-book (é o que aparece quando não há promoção e depois que ela acaba)
   // PROMOÇÃO (opcional): preço promocional + data/hora final no formato "AAAA-MM-DDTHH:MM:SS" (horário de Brasília).
